@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{Transcendence of Arnoux--Rauzy expansions in algebraic bases}
+\author{Research project: Attention Mathematics Research Institute}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\textbf{Research report v1.0.} AI-led mathematical work; not externally peer reviewed. Zhang Xun: project initiator and maintainer, not a mathematical author.
+
+\section*{Abstract}
+
+We answer Question 1.1 of Seo and Steiner for nontrivial Arnoux--Rauzy alphabets. If w is any such word and $\beta$ is algebraic with $|\beta|>1$, then $\sum_{i\ge0} w_i\beta^{-i}$ is transcendental. The argument separates arithmetic synchronization across contracting places from the symbolic obstruction: after synchronization, a first-crossing estimate handles neutral archimedean places and makes the arithmetic tail depend on a fixed future window. Connected extension graphs then force the tail, and hence the word, to be constant.
+
+\section{Why the general theorem is useful}
+
+The statement below is about a language and a number field, not about the construction of an Arnoux--Rauzy shift. It allows algebraic letter values and asks only for a finite lower complexity ratio and connected extension graphs. In particular a tree is not required by the descent, and no spectral hypothesis is imposed. The proof has three independent roles: synchronization uses only lower factor complexity; the first crossing turns synchronized arithmetic tails into a finite-window rule even at neutral archimedean conjugates; connectivity then rules out any such rule unless the word is constant. The Arnoux--Rauzy case supplies the language assumptions at the end.
+
+This differs from \href{https://arxiv.org/pdf/2610.00856v2#page=3}{Seo and Steiner, Theorem 1.3 and Corollaries 2.1--2.3}: their dendric transcendence theorem is proved under a primitive recurrent unimodular directive sequence and a compact tiling condition. Their Arnoux--Rauzy corollaries include the recurrent three-letter bounded-partial-quotient case; those instances are not new here. The present proof replaces those dynamical inputs by a complexity argument and a graph argument. It also differs from the episturmian base-field dichotomy in \href{https://ora.ox.ac.uk/objects/uuid%3Aa23ad776-81d2-4fcb-8c63-4923295ab0c5}{Kebis's thesis}: here the algebraic alternative is excluded under the stated graph hypothesis. The tree/return-word equivalence is a known result for minimal shifts, not part of the arithmetic proof.
+
+\section{Theorem and scope}
+
+Let w be an infinite recurrent word over a finite alphabet of distinct algebraic numbers, at least two of which occur. Assume that $\liminf_{n\to\infty}p_w(n)/n<\infty$ and that each occurring word, including the empty word, has a connected bipartite extension graph. If $\alpha$ is nonzero algebraic, the value $\sum_{i\ge0}w_i\alpha^i$ is transcendental over Q in every contracting completion of the field $\mathbb Q(\alpha,\mathcal A)$. Applying this with $\alpha=\beta^{-1}$ gives the stated conclusion for all complex algebraic bases in the question. No greediness condition, recurrent directive sequence as a word, or spectral or tiling hypothesis is assumed.
+
+\section{Synchronization at contracting places}
+
+\subsection{Statement and arithmetic normalization}
+
+Let $F$ be a number field, $\mathcal A\subset F$ finite, $w=(w_i)_{i\ge0}$ a word on $\mathcal A$, $\alpha\in F^\times$ of positive absolute logarithmic height $h=h(\alpha)$. Assume $p_w(n)\le C n$ along an infinite subsequence, with $C$ fixed. If the series $\sum_{i\ge0} w_i\alpha^i$ is algebraic over $\mathbb Q$ at one contracting place of $F$, then its value there lies in $F$ and the series at \textbf{every} contracting place of $F$ has that same value under the respective embeddings.
+
+Here and below use normalized places $|x|_v=\|x\|_v^{[L_v:\mathbb Q_{v_0}]/[L:\mathbb Q]}$ in the working field $L$. The height $h(x)=\sum_v \log^+|x|_v$ is invariant under extension; take $h(0)=0$. For $x\ne0$, $-h(x)\le \log |x|_v\le h(x)$ by the product formula. All constants can depend on the fixed number field, alphabet, base, fixed places, and other fixed parameters. The lower-case letter $w$ denotes the word; we call the mismatching place $b$.
+
+It suffices to derive a contradiction for a fixed number field $L\supset F$, $\theta\in L$ and two contracting places $v,b$ of $L$ with
+\[
+ \sum_{i\ge0}w_i\alpha^i=\theta\text{ in }L_v,
+ \qquad \sum_{i\ge0}w_i\alpha^i\ne\theta\text{ in }L_b. \tag{1}
+\]
+Indeed, at the contracting place $u$ of $F$ where we have an algebraic value $\theta$, take $L=F(\theta)\subset F_u$. The induced extension $v$ of $u$ has local degree one, since $F$ is dense in $F_u$. If $L\ne F$, the local degree sum gives another place $b$ above $u$. At $b$ the series is the image of its value in the canonical embedded completion $F_u\to L_b$. If this image were the image of $\theta\in L$ as well, every element of $L=F(\theta)$ would evaluate there by its inclusion in $F_u$, giving the same place as $v$. Thus (1) would hold. This proves $\theta\in F$. Then any different value in a contracting completion of $F$ would itself give (1) with $L=F$.
+
+Fix (1) and put $\lambda=-\log|\alpha|_v>0$. Choose an \textbf{integer} $K>1$ so large that
+\[
+ K\lambda>[2(C+1)+1]h . \tag{2}
+\]
+No further variation of $K$ will be needed. Let $S$ consist of all archimedean places, all finite places where any letter or $\theta$ is not integral, and all finite places where $\alpha$ is not a unit. For a finite word $U$ put $G(U)=\sum_{i=0}^{|U|-1}U_i\alpha^i$. It is an $S$-integer, uniformly bounded at every contracting place, and
+\[
+ h(G(U))\le |U|h+O(\log(|U|+2)).
+\]
+This follows by the triangle inequality applied separately at each place, using the ultrametric inequality at finite places. In particular the number of possible places contributing a positive logarithm is bounded independently of $U$.
+
+\subsection{A compressed prefix with controlled shared coefficients}
+
+Work along the above subsequence of $n$. Scan start positions from $n$ to $Kn-1$ in the infinite word. If the length-$n$ window at $i$ has no match at a position in $[n,i)$, emit one literal and advance by one. Otherwise copy from such an earlier position, advancing by $\min(n,Kn-i)$; overlap is allowed. The number of copying instructions is bounded in terms of $K$, and after merging adjacent literals so is the total instruction count. The literal starts that failed to find an earlier match have pairwise distinct length-$n$ windows. Thus the total literal length is at most $Cn$. Windows crossing the end of the truncated prefix are compared in the \textbf{infinite} word, and only the actual emitted part is used.
+
+Pass to a subsequence with fixed bounded instruction types and limits of each copy distance divided by $n$. For positive limiting normalized distance, split the run into a bounded number of pieces of lengths at most the distance. Each then copies from a fully earlier segment. For distance $d=o(n)$ keep the run as a terminal: it is periodic of period $d$ internally by the preceding relation, or short. Resolve all fully-earlier references by cutting at previous instruction boundaries and tracing backwards. There is bounded branching and bounded depth since instruction count after splitting is bounded and every such step strictly decreases its instruction index. The result consists of a bounded number of occurrences of slices of original literals or short-period terminals. Cut each original literal at \textbf{all} the endpoints required of it. Now the disjoint literal pieces have total length at most $Cn+o(n)$ counted once, though each may occur many times. The bounded family of terminal slices remains individually short or periodic with period $d=o(n)$.
+
+A short slice costs $o(n)$ in height. A periodic slice of length at least $d$ can be written $W^a W'$ with $|W|=d$ and $W'$ a proper prefix, in its own starting phase. At output position $t$ its polynomial contribution is
+\[
+ \alpha^t A_W-\alpha^{t+ad}A_W+\alpha^{t+ad}G(W'),
+ \qquad A_W=G(W)/(1-\alpha^d).
+\]
+The height of $A_W$ is $O(d+\log(d+2))=o(n)$, and these coefficients are uniformly bounded at $b$ since $|\alpha|_b<1$. Clear denominators with a common positive rational integer $D$ of height $o(n)$. Indeed choose a fixed positive integer $a_0$ with $a_0\alpha$ integral and use the product of the absolute norms in $L$ of the finitely many nonzero algebraic integers $a_0^d-(a_0\alpha)^d$. Each has norm of log magnitude $O_L(d+1)$; the norm is divisible by the element in the ring of integers by its monic minimal polynomial. Then $D/(1-\alpha^d)$ is integral. Take $D=1$ if no such divisor is required.
+
+Consequently there are nonzero $S$-integers $Y_0,\ldots,Y_a$ and a bounded number $J$ of terms such that
+\[
+ \begin{split}
+ R&=D(\theta-G(w[0,Kn)))=Y_0+\sum_{l=1}^J \epsilon_l\alpha^{e_l}Y_{j_l},\\
+ Y_0&=D(\theta-G(w[0,n))),\\
+ &\epsilon_l\in\{1,-1\},\quad 1\le j_l\le a,\quad n\le e_l\le Kn,\\
+ h(Y_0)&\le nh+o(n),\qquad \sum_{j=0}^a h(Y_j)\le (C+1)nh+o(n),\\
+ |Y_j/Y_0|_b&=O(1),\\
+ &\log|R|_v\le-Kn\lambda+o(n).
+ \end{split} \tag{3}
+\]
+Here the coefficients apart from $Y_0$ are $D$ times the distinct \emph{pieces} of the literal dictionary evaluated by $G$, with separate $D$-scaled terminal coefficients as needed. Identical pieces can be reused exactly; distinct pieces of equal value may still be counted separately. The estimate at $b$ uses the nonzero limit of $Y_0/D$, not an assumption that $D$ is bounded there. Likewise $R\ne0$ eventually by (1) at $b$, and its bound at $v$ follows from the true tail in (1). Delete zero terms and pass to a subsequence to fix $a,J$, all signs and their incidence pattern.
+
+\subsection{A finite shifted-column argument}
+
+The only deep input is \href{https://arxiv.org/pdf/0907.2098}{Schlickewei's Subspace Theorem in Bilu, Theorem 2.5}, for $S$-integer vectors and fixed invertible systems of linear forms at the places of $S$. We detail the construction of fixed forms despite the varying exponents.
+
+Pick a fixed integer $D_0$ so that $2^{D_0}>(D_0+1)^J$. Consider all nonnegative integer combinations of the $e_l$ with sum of coefficients at most $D_0$, including 0. They are integer sequences depending on $n$, and there are at most $(D_0+1)^J$ of them. For each pair pass to a common infinite subsequence where their difference is constant or tends to $+\infty$ or $-\infty$. Group sequences with constant differences. Let $H_s$ count classes already represented at degree at most $s$. Then $H_0=1$ and for some $0\le s<D_0$ we have $H_{s+1}\le 2H_s$. Choose consistent class representatives, first at the earliest available degree. Distinct representatives can now be strictly ordered by their exponents with \textbf{gaps tending to infinity}, and every discarded representative differs from its chosen representative by an integer fixed along the subsequence.
+
+Form the vector with coordinates
+\[
+ \alpha^k Y_j,\quad 0\le j\le a,\quad k\text{ a representative of degree at most }s+1.
+\]
+For representatives in the first $H_s$ classes (by degree), mark the coordinate $\alpha^kY_0$. Select an $L$-linear subspace of minimum dimension containing this vector for infinitely many indices, and restrict to those indices. Call the subspace $V$. Every proper $L$-subspace of $V$ now contains vectors for only finitely many indices. Process all coordinate functionals restricted to $V$ in \textbf{decreasing exponent} order, handling the mark first at each exponent, retaining independent rows greedily to form a basis of $V^\vee$.
+
+Every marked row is retained. Otherwise for a fixed $k$ an identity holding on $V$ would express $\alpha^kY_0$ as a fixed linear combination of columns with strictly larger exponents. Divide at place $b$ by $\alpha^kY_0$: each term tends to zero by the diverging exponent gaps and $|Y_j/Y_0|_b=O(1)$ in (3). This contradicts the left side 1. No arbitrary-weight tie argument is needed.
+
+Write $Z$ for the retained coordinates. At every place use the coordinate forms on $Z$, except at $v$, where each marked coordinate is replaced by a linear form with value $\alpha^kR$. By (3) its correction terms have exponents $k+e_l$ of degree at most $s+1$. Their representatives exceed $k$ by at least $n-O(1)$, multiplying a coordinate by the \textbf{fixed} power of $\alpha$ from its constant difference. All these terms therefore lie in the span of strictly earlier retained coordinates, by the greedy rule. The new forms are fixed over $L$ and unit triangular. Projection onto $Z$ is an isomorphism on $V$, so no proper subspace of the coordinate space contains $Z$ infinitely often.
+
+The logarithm of the projective height of $Z$ is $O(n)$ by (3) and the bounded degrees. Thus for these fixed systems of forms $L_{p,i}$ one has
+\[
+ \sum_{p\in S}\sum_i \log|L_{p,i}(Z)|_p\ \ge -o(n). \tag{4}
+\]
+Otherwise an excess negative multiple of $n$ along an infinite subsequence would force a fixed proper subspace by the cited theorem. For dimension one, use the product formula for $S$-integers and the fixed nonzero scalar forms. All coordinates and the substituted forms are nonzero eventually.
+
+Before replacement, each retained column with coefficient $Y_j$ contributes at most $h(Y_j)$ to this sum because $\alpha$ is an $S$-unit. There are at most $H_{s+1}$ such columns per coefficient. Each of the $H_s$ replacements changes the sum by exactly $\log|R|_v-\log|Y_0|_v$. Dividing (4) by $H_s$ gives
+\[
+ -\log|R|_v
+ \le 2\sum_{j=0}^a h(Y_j)+h(Y_0)+o(n)
+ \le [2(C+1)+1]nh+o(n).
+\]
+This contradicts (2) and (3). This proves synchronization.
+
+\section{Finite tails and the first crossing}
+
+Assume this synchronization, without hypothesis 2 yet. Set
+\[
+ y_0=\theta,\qquad y_{i+1}=\alpha^{-1}(y_i-w_i)\in F,\qquad i\ge0 .
+\]
+At every contracting place, $y_i=\sum_{j\ge0}w_{i+j}\alpha^j$ in $F_v$. At a place with $|\alpha|_v>1$, use the displayed recurrence forward with contraction $\alpha^{-1}$. At nonarchimedean places with $|\alpha|_v=1$, apply the ultrametric inequality to the recurrence. Thus the $y_i$ are uniformly bounded at each place \textbf{except possibly} the neutral archimedean set $U=\{v\mid\infty:|\alpha|_v=1\}$. At all but finitely many places the bound is 1, since $\theta$ and all the letters are integral there and $\alpha$ is a unit.
+
+Let
+\[
+ b_i=\max\big(\{1\}\cup\{\|y_i\|_v:v\in U\}\big),\qquad
+ M_N=\max_{0\le i\le N} b_i.
+\]
+Use \textbf{ordinary}, not normalized, moduli here. For $A=\max(\{1\}\cup\{\|a\|_v:a\in\mathcal A,v\in U\})$, the recurrence gives $b_{i+1}\le b_i+A$ and $M_{N+1}\le M_N+A$. Hence
+\[
+ M_N\le b_0 + A\big(\#\{y_0,\ldots,y_N\}-1\big). \tag{5}
+\]
+Indeed every strict new record requires a previously unseen value and gains at most $A$.
+
+If $i,j\le N$ start two identical length-$n$ factors, then
+\[
+ y_i-y_j=\alpha^n(y_{i+n}-y_{j+n}).
+\]
+At the contracting places, the right-hand difference of tails is uniformly bounded even when $i+n$ or $j+n$ exceeds $N$. At all other places bound the \textbf{left-hand} difference, giving at most $(2M_N)^{d_v}$ on $U$. Thus if $y_i\ne y_j$ the product formula gives, with a fixed finite $C_0$ independent of $N,n,i,j$,
+\[
+ 1=\prod_v|y_i-y_j|_v\le C_0\exp(-nh)M_N^{\sum_{v\in U}d_v}
+ \le C_0\exp(-nh)M_N . \tag{6}
+\]
+
+Suppose the maxima are unbounded. Along arbitrarily large integers $n$ with $p_w(n)\le Kn$ for a \textbf{fixed} $K$, choose $N=N(n)$ to be the first index with $M_N\ge\exp(nh/2)$. For large $n$, $N>0$ and $M_N\le\exp(nh/2)+A$. By (6), equal future factors of length $n$ force equal states throughout $0,\ldots,N$. Consequently (5) gives
+\[
+ e^{nh/2}\le M_N\le b_0+A(Kn-1),
+\]
+an impossibility. This is a first crossing of a \textbf{height level}, not an assumption that repetitions occur within a fixed recurrence time. It applies even if the first occurrence of a given factor is enormously delayed.
+
+The $M_N$ are bounded. Now (6) with one sufficiently large fixed $k$ shows $y_i=y_j$ for every pair of equal length-$k$ future words anywhere in the sequence. In particular the complete tail-state set is finite. This proof also works directly if $U$ is empty. As a byproduct the same first-crossing contradiction under synchronization works whenever $p_w(n)=o(e^{nh/2})$ along a subsequence; that weaker growth is not being substituted in the arithmetic input.
+
+\section{Connected extension graphs and window descent}
+
+For a factor $u$ consider the bipartite graph with left vertices $b$ such that $bu$ occurs and right vertices $a$ such that $ua$ occurs; each occurrence of $bua$ gives edge $(b,a)$. By recurrence there are no isolated vertices. Suppose the current tail state is a function $Y$ of the current length-$k$ word, $k\ge1$. For any factor $u$ of length $k-1$, each edge gives
+\[
+ Y(bu)=b+\alpha Y(ua).
+\]
+Thus right vertices sharing a left neighbour have equal $Y(ua)$, since $\alpha\ne0$. Connectivity propagates the equality to all right vertices. Hence the tail state is a function of the length-$(k-1)$ window. Iteration, using the empty factor at the last step, makes every $y_i$ a single constant $y$, forcing $w_i=(1-\alpha)y$ for every $i$. This contradicts the nontrivial alphabet in use.
+
+This proves the theorem.
+
+\section{Dendric specialization}
+
+In a minimal dendric shift each word has the full language, is recurrent and has a tree as the extension graph of every factor, including the empty one. For $p(n)$ its factor count with $p(0)=1$, summing
+$\#\text{edges}-\#\text{left vertices}-\#\text{right vertices}+1=0$
+over factors of length $n$ gives
+\[
+ p(n+2)-2p(n+1)+p(n)=0 .
+\]
+Thus $p(n)=1+n(|\mathcal A|-1)$ with the actual alphabet. No estimate on directive recurrence times is needed. The equivalence of the tree definition with the return-set definition used by Seo--Steiner \S{}2.2 follows from \href{https://arxiv.org/pdf/2406.15075}{Gheeraert et al., Theorem 1, arXiv:2406.15075}. Their minimality qualifier is essential when invoking that theorem.
+
+\subsection{Every point has the same recurrent language}
+
+Use precisely the shift in \href{https://arxiv.org/pdf/2610.00856v2}{Seo--Steiner, \S{}\S{}2.1, 2.3.1} on an alphabet $\mathcal A$ of at least two letters. Write $\sigma_j$ for the substitution selecting directive letter $i_j$, which sends $i_j$ to itself and any other letter $a$ to $i_ja$. Each directive letter occurs infinitely often. Let $\sigma_{[s,t)}$ be the product with $\sigma_s$ outermost. Let $\mathcal L^{(s)}$ consist of factors of all $\sigma_{[s,t)}(a)$, $t>s$, and include the empty word.
+
+Each substitution preserves every letter in its own image and adds the selected letter to every nonempty image's \textbf{set} of letters. Hence any product whose directive entries include all letters is positive on every single input letter. Iterating disjoint such products gives unbounded minimal image lengths. Every factor $u\in\mathcal L^{(s)}$ occurs in some $\sigma_{[s,t)}(a)$. Choose $l>t$ so that $\sigma_{[t,l)}$ is positive. Then $u$ occurs in every $\sigma_{[s,l)}(b)$. With $M$ the maximum of these lengths, any legal factor of length $>2M$ contains a full level-$l$ block: images of smaller levels have length at most $M$ since substitution preserves each symbol in its own image, and a factor containing no complete block meets at most two partial blocks, so it cannot have length $>2M$.
+
+Thus for every $s$ all legal words occur with bounded gaps in every one-sided point of the corresponding shift. Such a point exists by taking limits of prefixes of unbounded image lengths on a finite alphabet. All legal factors can be found with arbitrarily much surrounding context. This uses neither the recurrence of the \textbf{directive sequence as a word of substitutions} nor any uniform thickness or frequency estimate on directive entries.
+
+\subsection{Direct tree descent}
+
+At level $s$ put $i=i_s$. Any occurrence of a letter $a\ne i$ is preceded and followed by $i$ whenever these neighbours are present; each $i$ is a block start. All legal adjacencies at this level arise inside substituted words from the next level, and conversely the substituted image of every legal next-level factor is legal. This follows directly from the definition of $\mathcal L^{(s)}$ and the availability of context established in the preceding subsection.
+
+For the empty word, the legal pairs are exactly $ii$ and $ia,ai$ for all $a\ne i$: every letter occurs with a successor at level $s+1$. The extension graph is a tree, two stars joined by one edge. For a nonempty factor $u$ that starts or ends with a non-$i$ letter, one side of its extension graph has just one vertex. With no isolated vertices by recurrence, this is again a tree.
+
+Otherwise $u$ starts and ends at block starts. It has the unique form $u=\sigma_s(v)i$ with $v\in\mathcal L^{(s+1)}$ and $|v|<|u|$, allowing $v$ empty. Its extension graph is identical to that of $v$ at level $s+1$. Indeed a preceding block ends with the original preceding letter. The symbol immediately after the last $i$ identifies the next original letter: if the next original letter is $a\ne i$, the two-symbol image is $ia$; if the original next letter is $i$, the following block starts with $i$ again. Conversely any legal two-sided extension of $v$ can be used with an extra letter of right context to produce this extension of $u$. This gives both inclusions on edges. Descent in length proves the tree assertion at every level. This is the familiar tree property; see also \href{https://arxiv.org/pdf/1308.4260}{Berthé et al., Example 3.2}, where the terminology ``Sturmian set'' includes the strict episturmian or Arnoux--Rauzy case.
+
+Consequently the languages in Question 1.1 satisfy the hypotheses of the theorem, which completes the Arnoux--Rauzy specialization.
+
+
+
+\section{Attribution and status}
+
+Seo--Steiner, arXiv:2610.00856v2, state Question 1.1 and prove subclasses under further hypotheses. Their cases, earlier integer-base and special shift results, and the episturmian base-field dichotomy are not new claims of this manuscript. See the references below. The analysis uses an internal qualitative reconstruction of the simultaneous-place argument and shifted-column method. See the accompanying provenance note for the frozen sources and the precise scope of the Lean check. Prior-art search did not identify a matching scope, but no priority conclusion follows.
+
+\section{References}
+\begin{itemize}
+
+\item Y. Bilu, \href{https://arxiv.org/abs/0907.2098}{The many faces of the Subspace Theorem}, Astérisque 317 (2008), 1--38, exposé 967, Theorem 2.5 (the fixed-form result of Schlickewei).
+\item J. Seo and W. Steiner, \href{https://arxiv.org/abs/2610.00856}{Transcendence of dendric beta-expansions with pure discrete spectrum}, v2, Question 1.1, Theorem 1.3 and Sections 2.2--2.3.1.
+\item A. Gheeraert et al., \href{https://arxiv.org/abs/2406.15075}{Algebraic characterization of dendricity}, Theorem 1.
+\item V. Berthé et al., \href{https://arxiv.org/abs/1308.4260}{Acyclic, connected and tree sets}, Example 3.2 (the tree property for strict episturmian languages).
+\item Pavol Kebis, \href{https://ora.ox.ac.uk/objects/uuid%3Aa23ad776-81d2-4fcb-8c63-4923295ab0c5}{Transcendence of numbers related to Episturmian words}, Master's thesis, University of Oxford, 2023.
+\end{itemize}
+\end{document}
